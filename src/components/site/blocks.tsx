@@ -3,7 +3,16 @@
  * section headings, page banners, cards, check lists and call-to-action links.
  */
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check, type LucideIcon } from "lucide-react";
+import {
+  Activity,
+  ArrowRight,
+  Check,
+  Dna,
+  HeartPulse,
+  Microscope,
+  Network,
+  type LucideIcon,
+} from "lucide-react";
 import type { ReactNode } from "react";
 
 import { Button, type ButtonProps } from "@/components/ui/button";
@@ -109,8 +118,9 @@ export function PageHero({
     <section className="relative overflow-hidden bg-navy text-white">
       <div aria-hidden="true" className="absolute inset-0 bg-grid-lines" />
       <div aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gold" />
-      <div className="container-x relative py-20 lg:py-28">
-        <div className="max-w-3xl animate-in fade-in slide-in-from-bottom-3 duration-700">
+      <PageHeroArtwork />
+      <div className="container-x relative z-10 py-20 lg:py-28">
+        <div className="max-w-3xl animate-in fade-in slide-in-from-bottom-3 duration-700 lg:max-w-[58%]">
           <Eyebrow onDark>{eyebrow}</Eyebrow>
           <h1 className="mt-5 text-4xl font-bold leading-[1.08] text-balance text-white sm:text-5xl lg:text-6xl">
             {title}
@@ -120,6 +130,57 @@ export function PageHero({
         </div>
       </div>
     </section>
+  );
+}
+
+function PageHeroArtwork() {
+  const motifs: { icon: LucideIcon; className: string }[] = [
+    { icon: HeartPulse, className: "left-[14%] top-[18%] animate-float-gentle" },
+    { icon: Dna, className: "left-[38%] top-[48%] animate-float-delayed" },
+    { icon: Microscope, className: "right-[18%] top-[20%] animate-float-delayed" },
+    { icon: Network, className: "right-[10%] bottom-[14%] animate-float-gentle" },
+    { icon: Activity, className: "left-[18%] bottom-[10%] animate-float-delayed" },
+  ];
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-y-0 right-0 w-[68%] overflow-hidden text-teal/70 opacity-[0.18] lg:w-[48%] lg:opacity-100"
+    >
+      <div className="absolute -right-20 top-1/2 size-[27rem] -translate-y-1/2 rounded-full border border-white/10" />
+      <div className="absolute right-0 top-1/2 size-[19rem] -translate-y-1/2 rounded-full border border-teal/15 bg-teal/5" />
+      <div className="absolute right-16 top-1/2 size-[11rem] -translate-y-1/2 rounded-full border border-white/10" />
+      <svg
+        viewBox="0 0 520 360"
+        fill="none"
+        className="absolute inset-0 h-full w-full"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <path
+          d="M80 80 220 170 400 72M220 170l190 120M80 80l45 210m95-120-95 120m275-218-65 218"
+          stroke="currentColor"
+          strokeOpacity=".22"
+          strokeWidth="1.5"
+          strokeDasharray="5 8"
+        />
+        <circle cx="80" cy="80" r="5" fill="#d3ae70" fillOpacity=".7" />
+        <circle cx="220" cy="170" r="5" fill="#d3ae70" fillOpacity=".7" />
+        <circle cx="400" cy="72" r="5" fill="#d3ae70" fillOpacity=".7" />
+        <circle cx="410" cy="290" r="5" fill="#d3ae70" fillOpacity=".7" />
+        <circle cx="125" cy="290" r="5" fill="#d3ae70" fillOpacity=".7" />
+      </svg>
+      {motifs.map(({ icon: Icon, className }) => (
+        <span
+          key={className}
+          className={cn(
+            "absolute flex size-14 items-center justify-center rounded-xl border border-white/10 bg-navy/70 text-gold shadow-lg backdrop-blur-sm",
+            className,
+          )}
+        >
+          <Icon className="size-6" strokeWidth={1.5} />
+        </span>
+      ))}
+    </div>
   );
 }
 

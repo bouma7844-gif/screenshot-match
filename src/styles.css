@@ -189,8 +189,26 @@
   }
 }
 
+@keyframes avenor-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
 @utility animate-dash {
   animation: avenor-dash 3s linear infinite;
+}
+
+@utility animate-float-gentle {
+  animation: avenor-float 7s ease-in-out infinite;
+}
+
+@utility animate-float-delayed {
+  animation: avenor-float 8s ease-in-out 1.4s infinite;
 }
 
 @utility animate-node {
@@ -205,6 +223,8 @@
   }
 
   .animate-dash,
+  .animate-float-gentle,
+  .animate-float-delayed,
   .animate-node,
   .animate-in {
     animation: none !important;

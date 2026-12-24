@@ -10,14 +10,14 @@ import patientCare from "@/assets/patient-care.jpg";
 
 export const images = {
   hero: {
-    src: heroCampus,
-    alt: "Healthcare professionals in conversation while walking through a modern healthcare campus at dusk",
+    src: providerCollaboration,
+    alt: "Healthcare professionals reviewing information together on a tablet",
     width: 1122,
     height: 1402,
   },
   providers: {
-    src: providerCollaboration,
-    alt: "Three healthcare professionals reviewing a case together in a bright consultation room",
+    src: heroCampus,
+    alt: "Healthcare professionals walking together through a modern healthcare campus",
     width: 1122,
     height: 1402,
   },
