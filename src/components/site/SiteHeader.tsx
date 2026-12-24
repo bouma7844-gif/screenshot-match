@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Menu } from "lucide-react";
 import { useState } from "react";
 
@@ -29,6 +29,7 @@ function hashProps(link: NavLink) {
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
@@ -37,11 +38,18 @@ export function SiteHeader() {
           <Logo />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-4 xl:flex">
           {mainNav.map((item) =>
             item.children ? (
               <DropdownMenu key={item.label} modal={false}>
-                <DropdownMenuTrigger className={navLinkClass}>
+                <DropdownMenuTrigger
+                  className={navLinkClass}
+                  data-status={
+                    item.to === pathname || item.children.some((child) => child.to === pathname)
+                      ? "active"
+                      : undefined
+                  }
+                >
                   {item.label}
                   <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
                 </DropdownMenuTrigger>
@@ -76,13 +84,13 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button asChild size="lg" className="hidden px-6 font-semibold sm:inline-flex">
+          <Button asChild size="lg" className="hidden px-6 font-semibold xl:inline-flex">
             <Link to={headerCta.to}>{headerCta.label}</Link>
           </Button>
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon-lg" className="lg:hidden" aria-label="Open menu">
+              <Button variant="ghost" size="icon-lg" className="xl:hidden" aria-label="Open menu">
                 <Menu className="size-5! text-navy" />
               </Button>
             </SheetTrigger>
@@ -113,7 +121,8 @@ export function SiteHeader() {
                               to={child.to}
                               {...hashProps(child)}
                               onClick={() => setMobileOpen(false)}
-                              className="py-2 text-sm text-foreground/80 hover:text-teal"
+                              data-status={child.to === pathname ? "active" : undefined}
+                              className="py-2 text-sm text-foreground/80 hover:text-teal data-[status=active]:font-semibold data-[status=active]:text-teal"
                             >
                               {child.label}
                             </Link>

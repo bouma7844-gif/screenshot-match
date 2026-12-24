@@ -6,15 +6,19 @@ import {
   PageHero,
   RoadmapNote,
   SectionHeading,
+  StatusBadge,
 } from "@/components/site/blocks";
+import { PartnershipForm } from "@/components/site/PartnershipForm";
 import { partnerships } from "@/content/audiences";
 import { pageHead } from "@/lib/seo";
+import juvetechMediaLogo from "../../juvetech media.png";
 
 export const Route = createFileRoute("/partnerships")({
   head: () =>
     pageHead(
-      "Partnerships",
-      "AVENOR is exploring partnerships with dental clinics, healthcare providers, hospitals and laboratories interested in the future of connected healthcare.",
+      "Strategic Partnerships",
+      "Explore strategic partnerships with AVENOR across healthcare providers, hospitals, academic institutions, technology companies and other organisations.",
+      "/partnerships",
     ),
   component: PartnershipsPage,
 });
@@ -22,7 +26,22 @@ export const Route = createFileRoute("/partnerships")({
 function PartnershipsPage() {
   return (
     <>
-      <PageHero {...partnerships.hero} />
+      <PageHero {...partnerships.hero}>
+        <StatusBadge status="Partner exploration" onDark />
+      </PageHero>
+
+      <section className="border-b border-border bg-surface">
+        <div className="container-x py-16 lg:py-20">
+          <SectionHeading eyebrow="Technology Partner" title="Juvetech Media" />
+          <div className="mt-8 flex w-fit items-center justify-center rounded-lg border border-border bg-white p-4 shadow-card">
+            <img
+              src={juvetechMediaLogo}
+              alt="Juvetech Media"
+              className="h-52 w-52 object-contain"
+            />
+          </div>
+        </div>
+      </section>
 
       <section className="bg-background">
         <div className="container-x py-20 lg:py-28">
@@ -51,6 +70,30 @@ function PartnershipsPage() {
             {partnerships.forms.map((item) => (
               <FeatureCard key={item.title} feature={item} />
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="enquiry" className="scroll-mt-24 border-y border-border bg-surface">
+        <div className="container-x grid gap-10 py-20 lg:grid-cols-12 lg:py-28">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              eyebrow="Partnership Enquiry"
+              title="Tell us about your organisation."
+              description={
+                <p>
+                  Share your area of interest and the kind of collaboration you would like to
+                  explore.
+                </p>
+              }
+            />
+            <p className="mt-7 rounded-md border-l-2 border-gold bg-card px-5 py-4 text-sm leading-relaxed text-foreground/75">
+              Secure online enquiry delivery is not configured in this deployment. The form
+              validates entries in your browser only and does not send or store them.
+            </p>
+          </div>
+          <div className="rounded-lg border border-border bg-card p-7 shadow-card sm:p-9 lg:col-span-7">
+            <PartnershipForm />
           </div>
         </div>
       </section>

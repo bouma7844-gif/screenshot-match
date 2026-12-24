@@ -3,7 +3,7 @@
  * This is general starter wording and must be reviewed by a qualified legal adviser
  * before the website is launched.
  */
-import { site } from "./site";
+import { hasConfiguredContactEmail, site } from "./site";
 
 export type LegalSection = { heading: string; paragraphs: string[] };
 
@@ -20,7 +20,7 @@ export const privacy: LegalSection[] = [
   {
     heading: "2. Information we collect",
     paragraphs: [
-      "This website does not store the details you enter into the contact form. The form prepares an email in your own email application, and nothing is sent until you choose to send that email.",
+      "At present, the partnership and contact forms validate entries in your browser only. They do not transmit or store the details you enter. Secure online enquiry delivery is not configured.",
       "If you email us, we will receive the information you include, such as your name, organisation, email address and message.",
       "The company hosting the website may record standard technical information, such as IP address and browser type, in order to deliver and secure the website.",
     ],
@@ -47,7 +47,7 @@ export const privacy: LegalSection[] = [
   {
     heading: "6. Your choices",
     paragraphs: [
-      `You may ask us what personal information we hold about you, or ask us to correct or delete it, by writing to ${site.contactEmail}. Depending on where you live, you may have further rights under local data protection law.`,
+      `You may ask us what personal information we hold about you, or ask us to correct or delete it, using our official contact details when they are published. ${hasConfiguredContactEmail ? `Our current contact address is ${site.contactEmail}.` : "A verified contact address is not currently configured."} Depending on where you live, you may have further rights under local data protection law.`,
     ],
   },
   {
@@ -58,7 +58,11 @@ export const privacy: LegalSection[] = [
   },
   {
     heading: "8. Contact",
-    paragraphs: [`Questions about this policy can be sent to ${site.contactEmail}.`],
+    paragraphs: [
+      hasConfiguredContactEmail
+        ? `Questions about this policy can be sent to ${site.contactEmail}.`
+        : "Official contact details are awaiting configuration.",
+    ],
   },
 ];
 
@@ -109,7 +113,7 @@ export const terms: LegalSection[] = [
   {
     heading: "8. Changes and contact",
     paragraphs: [
-      `We may update these terms from time to time. Questions can be sent to ${site.contactEmail}.`,
+      `We may update these terms from time to time. ${hasConfiguredContactEmail ? `Questions can be sent to ${site.contactEmail}.` : "Official contact details are awaiting configuration."}`,
     ],
   },
 ];

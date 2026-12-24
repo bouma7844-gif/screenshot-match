@@ -20,6 +20,7 @@ export const Route = createFileRoute("/dental")({
     pageHead(
       "AVENOR Dental",
       "AVENOR Dental is the proposed first healthcare vertical of the AVENOR network: dental provider discovery, appointments and specialist referrals.",
+      "/dental",
     ),
   component: DentalPage,
 });

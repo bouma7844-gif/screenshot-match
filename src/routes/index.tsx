@@ -10,11 +10,14 @@ import {
   SectionHeading,
 } from "@/components/site/blocks";
 import { GlobeVisual } from "@/components/site/GlobeVisual";
+import { corporateDomains } from "@/content/research";
 import {
   connectedFuture,
+  closingStatement,
   ecosystem,
   globalSection,
   hero,
+  infrastructurePreview,
   partnerSection,
   providerSection,
 } from "@/content/home";
@@ -24,8 +27,9 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
-      "Global Healthcare Network",
-      "Healthcare, Without Boundaries. AVENOR is developing a connected healthcare ecosystem that brings patients, providers and clinical expertise together.",
+      "Global Healthcare Technology & Innovation",
+      "Healthcare, Without Boundaries. AVENOR is developing healthcare technology with a long-term ambition across life sciences, diagnostics, medical technology, education and research.",
+      "/",
     ),
   component: HomePage,
 });
@@ -70,17 +74,26 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Section 2: A More Connected Future */}
+      {/* Section 2: Corporate Direction */}
       <section className="border-y border-border bg-surface">
         <div className="container-x py-20 lg:py-28">
           <SectionHeading
             eyebrow={connectedFuture.eyebrow}
             title={connectedFuture.title}
-            description={connectedFuture.paragraphs.map((text) => <p key={text}>{text}</p>)}
+            description={connectedFuture.paragraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
           />
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {connectedFuture.cards.map((card) => (
-              <FeatureCard key={card.title} feature={card} />
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            {corporateDomains.map((domain) => (
+              <FeatureCard key={domain.title} feature={domain}>
+                <CtaLink
+                  link={domain.link}
+                  variant="outlineNavy"
+                  size="default"
+                  className="[&]:whitespace-normal"
+                />
+              </FeatureCard>
             ))}
           </div>
         </div>
@@ -94,17 +107,45 @@ function HomePage() {
             title={ecosystem.title}
             description={<p>{ecosystem.description}</p>}
           />
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {ecosystem.cards.map((card) => (
               <FeatureCard key={card.title} feature={card}>
                 <CtaLink
-                  link={{ ...card.link, label: `${card.link.label} ${card.title}` }}
+                  link={card.link}
                   variant="outlineNavy"
                   size="default"
                   className="[&]:whitespace-normal"
                 />
               </FeatureCard>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-surface">
+        <div className="container-x grid gap-10 py-20 lg:grid-cols-12 lg:items-center lg:py-28">
+          <div className="lg:col-span-7">
+            <SectionHeading
+              eyebrow={infrastructurePreview.eyebrow}
+              title={infrastructurePreview.title}
+              description={<p>{infrastructurePreview.description}</p>}
+            />
+          </div>
+          <div className="lg:col-span-5">
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {infrastructurePreview.capabilities.map((capability, index) => (
+                <li
+                  key={capability}
+                  className="flex items-center gap-3 rounded-md border border-border bg-card p-4 text-sm font-semibold text-navy shadow-card"
+                >
+                  <span className="font-display text-xs font-bold tracking-widest text-gold">
+                    0{index + 1}
+                  </span>
+                  {capability}
+                </li>
+              ))}
+            </ul>
+            <CtaLink link={infrastructurePreview.cta} className="mt-7" />
           </div>
         </div>
       </section>
@@ -117,7 +158,9 @@ function HomePage() {
             <SectionHeading
               eyebrow={providerSection.eyebrow}
               title={providerSection.title}
-              description={providerSection.paragraphs.map((text) => <p key={text}>{text}</p>)}
+              description={providerSection.paragraphs.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
             />
             <CheckList items={providerSection.benefits} className="mt-8" />
             <CtaLink link={providerSection.cta} variant="teal" className="mt-10" />
@@ -142,6 +185,18 @@ function HomePage() {
               {globalSection.caption}
             </figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section className="bg-background">
+        <div className="container-x py-16 text-center lg:py-20">
+          <Eyebrow>{closingStatement.eyebrow}</Eyebrow>
+          <h2 className="mx-auto mt-5 max-w-4xl text-3xl font-bold leading-tight text-balance sm:text-4xl">
+            {closingStatement.title}
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-foreground/75">
+            {closingStatement.description}
+          </p>
         </div>
       </section>
 

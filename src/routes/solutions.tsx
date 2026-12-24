@@ -19,6 +19,7 @@ export const Route = createFileRoute("/solutions")({
     pageHead(
       "Solutions",
       "AVENOR's planned technology roadmap: patient discovery, provider collaboration, referral coordination and digital communication, with AVENOR Connect and AVENOR Exchange.",
+      "/solutions",
     ),
   component: SolutionsPage,
 });

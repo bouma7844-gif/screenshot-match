@@ -10,7 +10,7 @@ import { Button, type ButtonProps } from "@/components/ui/button";
 import type { NavLink } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-export type Status = "In development" | "Planned" | "Future";
+export type Status = "In development" | "Planned" | "Partner exploration";
 
 export function Eyebrow({ children, onDark = false }: { children: ReactNode; onDark?: boolean }) {
   return (

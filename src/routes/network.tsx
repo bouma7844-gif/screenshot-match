@@ -1,25 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import {
-  CheckList,
   CtaBand,
-  FramedImage,
-  IconTile,
+  CtaLink,
+  FeatureCard,
   PageHero,
   RoadmapNote,
   SectionHeading,
 } from "@/components/site/blocks";
-import { NetworkDiagram } from "@/components/site/NetworkDiagram";
-import { partnerSection } from "@/content/home";
-import { images } from "@/content/images";
+import { EcosystemArchitecture } from "@/components/site/NetworkDiagrams";
+import { divisions, infrastructure } from "@/content/ecosystem";
 import { network } from "@/content/network";
+import { partnerSection } from "@/content/home";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/network")({
   head: () =>
     pageHead(
       "Our Network",
-      "The proposed AVENOR healthcare network: how patients, dental clinics, hospitals, specialists, laboratories and technology partners could benefit from a connected ecosystem.",
+      "Explore AVENOR's five planned healthcare divisions and the shared network infrastructure designed to connect them.",
+      "/network",
     ),
   component: NetworkPage,
 });
@@ -30,43 +30,36 @@ function NetworkPage() {
       <PageHero {...network.hero} />
 
       <section className="bg-background">
-        <div className="container-x grid items-center gap-14 py-20 lg:grid-cols-2 lg:gap-16 lg:py-28">
-          <div>
-            <SectionHeading
-              eyebrow={network.overview.eyebrow}
-              title={network.overview.title}
-              description={network.overview.paragraphs.map((text) => <p key={text}>{text}</p>)}
-            />
-            <div className="mt-8">
-              <RoadmapNote>{network.overview.note}</RoadmapNote>
-            </div>
+        <div className="container-x grid gap-10 py-20 lg:grid-cols-12 lg:items-center lg:py-28">
+          <SectionHeading
+            eyebrow={network.overview.eyebrow}
+            title={network.overview.title}
+            className="lg:col-span-5"
+          />
+          <div className="space-y-5 text-lg leading-relaxed text-foreground/75 lg:col-span-7">
+            {network.overview.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
-          <NetworkDiagram participants={network.participants} />
         </div>
       </section>
 
       <section className="border-y border-border bg-surface">
         <div className="container-x py-20 lg:py-28">
           <SectionHeading
-            eyebrow={network.participantsHeading.eyebrow}
-            title={network.participantsHeading.title}
+            eyebrow="Five Interconnected Divisions"
+            title="Distinct roles, one shared direction."
           />
-          <div className="mt-14 grid gap-6 md:grid-cols-2">
-            {network.participants.map((participant) => (
-              <article
-                key={participant.title}
-                className="rounded-lg border border-border bg-card p-8 shadow-card lg:p-10"
-              >
-                <div className="flex items-center gap-4">
-                  <IconTile icon={participant.icon} />
-                  <h3 className="text-2xl font-bold">{participant.title}</h3>
-                </div>
-                <p className="mt-5 leading-relaxed text-foreground/75">{participant.summary}</p>
-                <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-teal">
-                  Potential benefits
-                </p>
-                <CheckList items={participant.benefits} className="mt-4" compact />
-              </article>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            {divisions.map((division) => (
+              <FeatureCard key={division.title} feature={division}>
+                <CtaLink
+                  link={division.link}
+                  variant="outlineNavy"
+                  size="default"
+                  className="[&]:whitespace-normal"
+                />
+              </FeatureCard>
             ))}
           </div>
         </div>
@@ -74,7 +67,31 @@ function NetworkPage() {
 
       <section className="bg-background">
         <div className="container-x py-20 lg:py-28">
-          <FramedImage {...images.patients} className="aspect-[3/2] w-full sm:mr-4" />
+          <SectionHeading
+            eyebrow={network.infrastructure.eyebrow}
+            title={network.infrastructure.title}
+            description={<p>{network.infrastructure.description}</p>}
+          />
+          <div className="mt-12">
+            <EcosystemArchitecture />
+          </div>
+          <div className="mt-8">
+            <RoadmapNote>{network.overview.note}</RoadmapNote>
+          </div>
+          <div className="mt-10 flex flex-wrap gap-3">
+            {infrastructure.capabilities.map((capability) => (
+              <span
+                key={capability.title}
+                className="rounded-full border border-teal/25 bg-teal/5 px-4 py-2 text-sm font-medium text-teal-deep"
+              >
+                {capability.title}
+              </span>
+            ))}
+          </div>
+          <CtaLink
+            link={{ label: "Explore Network Infrastructure", to: "/infrastructure" }}
+            className="mt-8"
+          />
         </div>
       </section>
 

@@ -8,7 +8,7 @@ export const contact = {
   },
   formTitle: "Send us a message",
   formNote:
-    "Sending opens your own email application with your message ready to send. This website does not store your details.",
+    "Secure online delivery is not configured. The form validates in your browser and does not transmit or store your details.",
   enquiryTypes: [
     "Healthcare partnership",
     "Dental clinic or practice",
@@ -21,7 +21,7 @@ export const contact = {
     title: "What to expect",
     points: [
       "Tell us a little about your organisation and your interest in AVENOR.",
-      "Your message goes directly to our team by email.",
+      "The form does not send or store your message on this website.",
       "Please do not include personal medical information.",
     ],
     medicalNotice:

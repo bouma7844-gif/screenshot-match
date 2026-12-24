@@ -7,6 +7,6 @@ import { pageHead } from "@/lib/seo";
 const description = "How information is handled when you visit the AVENOR website.";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => pageHead("Privacy Policy", description),
+  head: () => pageHead("Privacy Policy", description, "/privacy"),
   component: () => <LegalPage title="Privacy Policy" description={description} sections={privacy} />,
 });

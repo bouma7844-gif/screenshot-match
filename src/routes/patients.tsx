@@ -17,6 +17,7 @@ export const Route = createFileRoute("/patients")({
     pageHead(
       "For Patients",
       "AVENOR is developing technology intended to help patients discover appropriate healthcare providers and experience better-connected care.",
+      "/patients",
     ),
   component: PatientsPage,
 });

@@ -1,29 +1,49 @@
 /** About AVENOR page content. */
-import { Accessibility, Award, Link2, Scale, ShieldCheck } from "lucide-react";
+import {
+  Accessibility,
+  Award,
+  HeartHandshake,
+  Scale,
+  ShieldCheck,
+  Stethoscope,
+  UsersRound,
+} from "lucide-react";
 
 export const about = {
   hero: {
     eyebrow: "About AVENOR",
-    title: "Building the infrastructure for connected healthcare.",
+    title: "Building Technology for the Future of Healthcare.",
     description:
-      "AVENOR is a healthcare technology company developing digital infrastructure to connect patients, independent healthcare providers, dental clinics, hospitals, specialists and laboratories.",
+      "AVENOR is a healthcare technology and innovation company developing digital infrastructure and collaboration systems, with a long-term ambition across science, diagnostics, medical technology and research.",
   },
   intro: {
     eyebrow: "Who We Are",
-    title: "A healthcare technology company with a long-term view.",
+    title: "Healthcare technology is our starting point.",
     paragraphs: [
-      "Healthcare is delivered by many independent people and organisations. Patients often have to find their own way between them, and providers frequently work without simple ways to collaborate beyond their own walls.",
-      "AVENOR is being developed to help close those gaps. Our aim is a connected ecosystem in which patients can discover appropriate providers, and providers can collaborate and coordinate care while remaining independent.",
-      "We are at an early stage. The services described on this website are planned or in development, and we intend to build them carefully, in dialogue with the healthcare professionals they are meant to serve.",
+      "AVENOR is initially focused on developing digital healthcare infrastructure, collaboration systems and technology-enabled solutions that connect providers, facilities, specialists and patients.",
+      "Over the long term, AVENOR aims to expand into life sciences, biotechnology, medical technology, diagnostics, professional education and research. We believe the future of healthcare depends on both scientific progress and the systems that bring expertise and innovation into practice.",
+      "AVENOR is at an early stage. These areas are proposed directions, not a claim that every service or division is already operating.",
     ],
+  },
+  corporateDirection: {
+    eyebrow: "Corporate Direction",
+    title: "A diversified healthcare group, developed progressively.",
+    description:
+      "AVENOR's proposed corporate divisions describe areas of operation that may initially sit within AVENOR. They do not imply separate registered companies or currently operational services.",
+  },
+  governance: {
+    eyebrow: "Leadership and Governance",
+    title: "Accountability grows with the organisation.",
+    description:
+      "AVENOR will publish leadership and governance information when it is formally established and verified. No leadership biographies, appointments or governance credentials are claimed on this website.",
   },
   vision: {
     title: "Our Vision",
-    text: "To become a trusted global network through which healthcare providers and patients can connect without geographical barriers.",
+    text: "To become an internationally oriented healthcare technology and innovation group advancing connected healthcare, scientific research and responsible technology development.",
   },
   mission: {
     title: "Our Mission",
-    text: "To make healthcare more accessible by connecting patients with qualified providers, enabling professional collaboration and improving the coordination of care.",
+    text: "To develop technology, infrastructure and partnerships that connect healthcare stakeholders and support scientific and medical innovation.",
   },
   values: {
     eyebrow: "Our Values",
@@ -31,61 +51,67 @@ export const about = {
     items: [
       {
         icon: ShieldCheck,
-        title: "Trust",
-        description:
-          "Healthcare depends on confidence. We intend to earn it through transparency about what we are and what we are not.",
-      },
-      {
-        icon: Link2,
-        title: "Connectivity",
-        description:
-          "We believe better connections between people and organisations lead to better healthcare experiences.",
+        title: "Trust and transparency",
+        description: "We describe what AVENOR is, what it is not and what remains planned.",
       },
       {
         icon: Award,
-        title: "Excellence",
+        title: "Provider independence",
         description:
-          "We hold our technology and our conduct to the standards expected of a serious healthcare partner.",
+          "Healthcare providers retain their professional and organisational independence.",
       },
       {
         icon: Accessibility,
-        title: "Accessibility",
-        description:
-          "Finding and reaching appropriate care should be simpler, wherever a patient happens to be.",
+        title: "Patient welfare and choice",
+        description: "Patient welfare and informed choice come first.",
       },
       {
         icon: Scale,
-        title: "Integrity",
-        description:
-          "We describe our plans honestly and distinguish clearly between what exists today and what is still ahead.",
+        title: "Accountability",
+        description: "We act transparently and remain accountable for our role in the network.",
+      },
+      {
+        icon: Stethoscope,
+        title: "Clinical independence",
+        description: "Qualified professionals retain responsibility for clinical decisions.",
+      },
+      {
+        icon: HeartHandshake,
+        title: "Institutional collaboration",
+        description: "We believe collaboration can strengthen healthcare institutions.",
+      },
+      {
+        icon: UsersRound,
+        title: "Practical technology",
+        description: "Technology should address real healthcare problems.",
       },
     ],
   },
   ambition: {
     eyebrow: "Our Long-Term Ambition",
-    title: "Healthcare connectivity infrastructure, built one specialty at a time.",
+    title: "A technology foundation for broader healthcare innovation.",
     paragraphs: [
-      "Our intention is to build healthcare connectivity infrastructure: the shared digital foundations that allow patients and independent providers to find one another and work together.",
-      "We plan to begin with dental healthcare, a field built on independent clinics, specialist referrals and close collaboration with laboratories. What we learn there is intended to shape a framework that can extend into other specialties over time.",
+      "AVENOR begins with healthcare technology: digital infrastructure, provider collaboration and connected healthcare systems.",
+      "Over time, the company aims to develop capabilities across life sciences, medical technology, diagnostics, education and research, supported by strategic institutional and technology partnerships.",
     ],
     stages: [
       {
-        label: "Starting point",
-        title: "Dental healthcare",
-        text: "Provider discovery, appointments and specialist referrals through AVENOR Dental.",
+        label: "Initial focus",
+        title: "Healthcare technology",
+        text: "Digital infrastructure, connected systems and collaboration solutions are the starting point.",
         status: "In development",
       },
       {
-        label: "Next",
-        title: "Collaboration and connectivity",
-        text: "AVENOR Exchange and AVENOR Connect, supporting provider collaboration and patient communication.",
+        label: "Progressively",
+        title: "Technology-enabled healthcare",
+        text: "Network services, medical technology, diagnostics and professional education are proposed areas for future development.",
         status: "Planned",
       },
       {
-        label: "Over time",
-        title: "Additional specialties",
-        text: "AVENOR Health, a future framework for expansion beyond dental healthcare.",
-        status: "Future",
+        label: "Long-term ambition",
+        title: "Research and innovation",
+        text: "Scientific research, biotechnology and responsible innovation may broaden the company's work over time.",
+        status: "Planned",
       },
     ] as const,
   },

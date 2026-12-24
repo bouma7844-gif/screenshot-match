@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { contact } from "@/content/contact";
-import { site } from "@/content/site";
+import { hasConfiguredContactEmail, site } from "@/content/site";
 import { buildMailto, contactSchema } from "@/lib/contact";
 
 type Errors = Partial<Record<"name" | "organisation" | "email" | "enquiry" | "message", string>>;
@@ -56,6 +56,7 @@ export function ContactForm() {
 
     setErrors({});
     setOpened(true);
+    if (!hasConfiguredContactEmail) return;
     window.location.href = buildMailto(site.contactEmail, result.data);
   }
 
@@ -108,19 +109,25 @@ export function ContactForm() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <Button type="submit" size="xl" variant="teal">
           <Mail aria-hidden="true" />
-          Open Email to Send
+          {hasConfiguredContactEmail ? "Open Email to Send" : "Check Message Details"}
         </Button>
         <p className="text-sm leading-relaxed text-muted-foreground">{contact.formNote}</p>
       </div>
 
       {opened ? (
         <p role="status" className="rounded-md border-l-2 border-teal bg-surface px-5 py-4 text-sm">
-          Your email application should now be open with your message. If nothing happened, please
-          write to{" "}
-          <a className="font-semibold text-teal underline" href={`mailto:${site.contactEmail}`}>
-            {site.contactEmail}
-          </a>
-          .
+          {hasConfiguredContactEmail ? (
+            <>
+              Your email application should now be open with your message. If nothing happened,
+              please write to{" "}
+              <a className="font-semibold text-teal underline" href={`mailto:${site.contactEmail}`}>
+                {site.contactEmail}
+              </a>
+              .
+            </>
+          ) : (
+            "Your message is valid, but secure delivery and a verified contact address are not configured. Nothing was sent or stored."
+          )}
         </p>
       ) : null}
     </form>

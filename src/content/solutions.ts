@@ -65,7 +65,7 @@ export const solutions = {
       title: "Future Cross-Border Coordination",
       description:
         "A longer-term ambition to support patients and providers who need to coordinate care across borders.",
-      status: "Future",
+      status: "Planned",
     },
   ] satisfies Feature[],
   products: [

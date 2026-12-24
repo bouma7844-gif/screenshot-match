@@ -17,6 +17,7 @@ export const Route = createFileRoute("/providers")({
     pageHead(
       "For Healthcare Providers",
       "How AVENOR aims to support independent healthcare providers: digital visibility, patient discovery, professional collaboration and referral coordination.",
+      "/providers",
     ),
   component: ProvidersPage,
 });

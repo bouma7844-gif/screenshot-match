@@ -16,6 +16,7 @@ import {
   Puzzle,
   Route as RouteIcon,
   Search,
+  School,
   Stethoscope,
   UserRoundCheck,
   UsersRound,
@@ -37,6 +38,7 @@ export const dental = {
     paragraphs: [
       "Dental healthcare is delivered largely by independent clinics. General dentists, specialists and laboratories depend on one another every day, yet the connections between them are often informal.",
       "That makes dental care a natural starting point for AVENOR: a focused setting in which better discovery, referral and coordination could make a meaningful difference for patients and professionals alike.",
+      "AVENOR Dental is the proposed first division in a wider network that also includes Exchange, Academy, Connect and Health, supported by shared infrastructure.",
     ],
   },
   capabilitiesHeading: {
@@ -227,35 +229,62 @@ export const patients = {
 export const partnerships = {
   hero: {
     eyebrow: "Partnerships",
-    title: "Partner with AVENOR.",
+    title: "Building a Global Network Through Strategic Partnerships.",
     description:
-      "We are exploring partnerships with forward-thinking dental clinics, healthcare providers, hospitals and laboratories interested in the future of connected healthcare.",
+      "AVENOR believes meaningful healthcare connectivity requires collaboration across institutions, disciplines and technology providers. We are seeking partners committed to improving healthcare access, professional collaboration and coordinated service delivery.",
   },
   whoHeading: {
-    eyebrow: "Who We Would Like to Hear From",
+    eyebrow: "Partner Categories",
     title: "Organisations shaping the future of care.",
-    note: "AVENOR is at an early stage and has not announced any partnerships. The categories below describe the organisations we are interested in speaking with.",
+    note: "These categories describe the organisations AVENOR is interested in speaking with. Juvetech Media is AVENOR's technology partner; all other categories describe partner interests, not confirmed partnerships.",
   },
   who: [
     {
       icon: Stethoscope,
-      title: "Dental Clinics",
-      description: "Independent practices and groups interested in AVENOR Dental, our proposed first vertical.",
-    },
-    {
-      icon: Building2,
-      title: "Healthcare Providers",
-      description: "Independent practitioners and specialists who want to be part of a connected network.",
+      title: "Independent Healthcare Providers",
+      description:
+        "Practitioners and independent clinics interested in connected care and collaboration.",
     },
     {
       icon: Hospital,
-      title: "Hospitals",
-      description: "Institutions seeking stronger links with independent and community providers.",
+      title: "Hospitals and Healthcare Groups",
+      description:
+        "Institutions exploring stronger links with community providers and specialist services.",
+    },
+    {
+      icon: UserRoundCheck,
+      title: "Specialist Practitioners",
+      description:
+        "Qualified specialists interested in professional collaboration and coordinated referrals.",
     },
     {
       icon: FlaskConical,
-      title: "Laboratories",
-      description: "Dental and clinical laboratories looking for better coordination with the providers they serve.",
+      title: "Laboratories and Diagnostic Facilities",
+      description: "Organisations interested in better coordination with the providers they serve.",
+    },
+    {
+      icon: School,
+      title: "Universities and Academic Institutions",
+      description:
+        "Academic partners interested in professional education, research and knowledge exchange.",
+    },
+    {
+      icon: Puzzle,
+      title: "Healthcare Technology Companies",
+      description:
+        "Technology organisations exploring responsible integrations and connected services.",
+    },
+    {
+      icon: Building2,
+      title: "Insurers and Corporate Healthcare Providers",
+      description:
+        "Organisations interested in improved healthcare connectivity and coordinated services.",
+    },
+    {
+      icon: Handshake,
+      title: "Professional Associations and Institutions",
+      description:
+        "Professional bodies and institutions that share a commitment to advancing healthcare collaboration.",
     },
   ] satisfies Feature[],
   formsHeading: {
@@ -266,7 +295,8 @@ export const partnerships = {
     {
       icon: Lightbulb,
       title: "Early Input",
-      description: "Share your perspective on the problems worth solving and how the network should work.",
+      description:
+        "Share your perspective on the problems worth solving and how the network should work.",
     },
     {
       icon: ClipboardList,
@@ -276,7 +306,8 @@ export const partnerships = {
     {
       icon: Network,
       title: "Technology Integration",
-      description: "Explore how existing healthcare systems could connect with the AVENOR framework.",
+      description:
+        "Explore how existing healthcare systems could connect with the AVENOR framework.",
     },
     {
       icon: Handshake,
@@ -288,15 +319,25 @@ export const partnerships = {
     eyebrow: "How It Starts",
     title: "A straightforward first conversation.",
     steps: [
-      { title: "Introduce yourself", text: "Tell us about your organisation and what interests you." },
-      { title: "Explore the fit", text: "We discuss your priorities and where AVENOR's plans may align." },
-      { title: "Define next steps", text: "Together we agree whether and how to take things forward." },
+      {
+        title: "Introduce yourself",
+        text: "Tell us about your organisation and what interests you.",
+      },
+      {
+        title: "Explore the fit",
+        text: "We discuss your priorities and where AVENOR's plans may align.",
+      },
+      {
+        title: "Define next steps",
+        text: "Together we agree whether and how to take things forward.",
+      },
     ],
   },
   cta: {
     eyebrow: "Get in Touch",
-    title: "Start the conversation.",
-    description: "Tell us about your organisation and how you see the future of connected healthcare.",
-    primary: { label: "Contact Our Team", to: "/contact" },
+    title: "Build a more connected healthcare future with us.",
+    description:
+      "Tell us about your organisation and the area where you see potential for collaboration.",
+    primary: { label: "Send a Partnership Enquiry", to: "/partnerships", hash: "enquiry" },
   } as const,
 };
